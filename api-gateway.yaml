@@ -1,0 +1,64 @@
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+
+          routes:
+            - id: user-service
+              uri: lb://USER-SERVICE
+              predicates:
+                - Path=/auth/**
+
+            - id: customer-service
+              uri: lb://CUSTOMER-SERVICE
+              predicates:
+                - Path=/customers/**
+
+            - id: loan-service
+              uri: lb://LOAN-SERVICE
+              predicates:
+                - Path=/loans/**
+
+            - id: risk-analysis-service
+              uri: lb://RISK-ANALYSIS-SERVICE
+              predicates:
+                - Path=/risk-analysis/**
+
+            - id: etl-integration-service
+              uri: lb://ETL-INTEGRATION-SERVICE
+              predicates:
+                - Path=/etl/**
+
+            - id: alert-management-service
+              uri: lb://ALERT-MANAGEMENT-SERVICE
+              predicates:
+                - Path=/alerts/**
+
+            - id: notification-service
+              uri: lb://NOTIFICATION-SERVICE
+              predicates:
+                - Path=/notifications/**
+
+            - id: reporting-service
+              uri: lb://REPORTING-SERVICE
+              predicates:
+                - Path=/reports/**
+
+server:
+  port: 8080
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+
+  instance:
+    prefer-ip-address: true
